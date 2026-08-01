@@ -8,40 +8,48 @@
 
 ---
 
+**Local runtime:** PySpark via WSL (`infra/wsl-spark/`), no Docker — same rationale as
+Phase 1's Kafka setup. Separate `uv`-managed Python env from the Kafka install, reusing
+its JDK. See `infra/wsl-spark/README.md`.
+
 ## Build
 
-**Bronze writer**
-- [ ] Kafka to Iceberg, append only, no parsing, no transformation
-- [ ] Schema: `ingest_ts, kafka_topic, kafka_partition, kafka_offset, last_event_id, payload (raw JSON string)`
-- [ ] Partitioned by `days(ingest_ts)`
+**Bronze writer** (`spark/bronze_ingest.py`)
+- [x] Kafka to Iceberg, append only, no parsing, no transformation
+- [x] Schema: `ingest_ts, kafka_topic, kafka_partition, kafka_offset, payload (raw JSON string)` — `last_event_id` dropped from the per-row schema; `kafka_offset` serves the same resume-auditing purpose and the producer's own checkpoint already tracks `last_event_id` globally
+- [x] Partitioned by `days(ingest_ts)`
 
-**Silver**
-- [ ] Parse and type the raw payload
-- [ ] Dedupe on `(wiki, rev_id)`
-- [ ] Watermark on `event_ts`, with a documented late-arrival tolerance
-- [ ] Carry both `event_ts` (from payload) and `ingest_ts` (arrival time) — their difference is `ingest_lag_ms`, the core lag metric for the whole project
-- [ ] Schema: `wiki, page_id, page_title, namespace, rev_id, parent_rev_id, user_name, user_is_bot, user_is_anon, comment, byte_delta, event_ts, ingest_ts, ingest_lag_ms`
-- [ ] Partitioned by `days(event_ts)`, sorted by `wiki, page_id`
+**Silver** (`spark/silver_parse.py`) — two separate typed tables, not one, per §3's
+"handle as separate typed pipelines" instruction:
+- [x] Parse and type the raw payload — `silver.edits` (from `recentchange`, `type == "edit"` only, see `docs/decisions/0002-silver-edits-scope.md`) and `silver.revision_tags` (from `revision-tags-change`)
+- [x] Dedupe on `(wiki, rev_id)`
+- [x] Watermark on `event_ts`, 2-hour late-arrival tolerance (`spark/common/config.py`)
+- [x] Carry both `event_ts` and `ingest_ts` — `ingest_lag_ms` computed and verified against real data
+- [x] `silver.edits` schema matches plan, with `page_id` swapped for `page_title` (recentchange has no `page_id` — ADR 0001) and `user_is_anon` derived via a regex heuristic (recentchange has no anon flag — see the experiment doc for a real bug this caught)
+- [x] Partitioned by `days(event_ts)`
 
-**Compaction**
-- [ ] Scheduled compaction job (Dagster, or a simple cron script for v1) — Iceberg small-file explosion is real at this event rate and gets painful fast if deferred
+**Compaction** (`spark/compact.py`)
+- [x] Iceberg `rewrite_data_files` procedure wired up and runs cleanly
+- [ ] Not yet scheduled — manual trigger only (`infra/wsl-spark/run_compact.sh`)
 
 ---
 
 ## Acceptance criteria
 
-- [ ] Bronze row count equals producer published count, exactly
-- [ ] Silver has zero duplicate `(wiki, rev_id)`
-- [ ] Watermark configured and documented with a stated late-arrival tolerance
-- [ ] Compaction keeps average file size above 64 MB
+- [x] Bronze row count equals producer published count, exactly — 23,626 = 23,626, see `docs/experiments/phase-2-bronze-silver.md`
+- [x] Silver has zero duplicate `(wiki, rev_id)` — verified on both silver tables against real data
+- [x] Watermark configured and documented with a stated late-arrival tolerance — 2 hours
+- [ ] Compaction keeps average file size above 64 MB — mechanism works, unverified at dev data scale
 
 ---
 
 ## Definition of done for Phase 2
 
-- [ ] Bronze and silver Iceberg tables live and queryable (DuckDB or Spark SQL)
-- [ ] Row-count parity proof between producer and bronze
-- [ ] Ingest lag distribution (p50/p99) computed once as a sanity check
+- [x] Bronze and silver Iceberg tables live and queryable (Spark SQL — `infra/wsl-spark/run_query.sh`)
+- [x] Row-count parity proof between producer and bronze
+- [x] Ingest lag distribution (p50/p99) computed — and the naive number turned out to need a real explanation, see the experiment doc
 - [ ] Compaction running on a schedule, not manually triggered
+
+**Real results, bugs found and fixed, and the full writeup:** `docs/experiments/phase-2-bronze-silver.md`
 
 **Next:** [Phase 3 — Revert Linker](phase-3-revert-linker.md)

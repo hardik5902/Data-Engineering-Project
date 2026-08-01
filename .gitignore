@@ -16,6 +16,10 @@ data/*
 # Kafka / Redpanda local volumes
 .redpanda-data/
 
+# JVM crash dumps (Spark/PySpark local runs)
+hs_err_pid*.log
+core.*
+
 # IDE / OS
 .vscode/
 .DS_Store
