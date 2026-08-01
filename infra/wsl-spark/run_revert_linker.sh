@@ -1,0 +1,7 @@
+#!/bin/bash
+# Streaming job — runs until stopped. Run from the repo root:
+#   wsl -d Ubuntu -- bash infra/wsl-spark/run_revert_linker.sh
+set -e
+source "$(dirname "$0")/env.sh"
+cd "$REPO_DIR"
+exec "$SPARK_VENV_PYTHON" -m spark.revert_linker
