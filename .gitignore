@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# uv
+.python-version.local
+
+# Env / secrets
+.env
+
+# Producer runtime state / local scratch data
+data/*
+
+# Kafka / Redpanda local volumes
+.redpanda-data/
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db

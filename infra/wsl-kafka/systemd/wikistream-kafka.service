@@ -1,0 +1,14 @@
+[Unit]
+Description=Wikistream local Kafka broker (KRaft, no ZooKeeper)
+After=network.target
+
+[Service]
+Type=simple
+Environment=JAVA_HOME=%h/wikistream-kafka/jdk17
+Environment=KAFKA_HOME=%h/wikistream-kafka/kafka
+ExecStart=%h/wikistream-kafka/kafka/bin/kafka-server-start.sh %h/wikistream-kafka/kafka/config/kraft/server.properties
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

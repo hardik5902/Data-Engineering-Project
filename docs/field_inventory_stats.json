@@ -1,0 +1,340 @@
+{
+  "collected_at": "2026-08-01T16:18:47.752764+00:00",
+  "stream_url": "https://stream.wikimedia.org/v2/stream/recentchange,mediawiki.revision-tags-change",
+  "elapsed_seconds": 33.0,
+  "non_canary_events": 2000,
+  "events_per_sec": 60.61,
+  "canary_events": 0,
+  "json_parse_errors": 0,
+  "streams": {
+    "mediawiki.revision-tags-change": {
+      "event_count": 634,
+      "top_wikis": [
+        [
+          "commonswiki",
+          255
+        ],
+        [
+          "wikidatawiki",
+          202
+        ],
+        [
+          "enwiki",
+          61
+        ],
+        [
+          "frwiki",
+          16
+        ],
+        [
+          "dewiki",
+          14
+        ],
+        [
+          "itwiki",
+          11
+        ],
+        [
+          "plwiki",
+          9
+        ],
+        [
+          "eswiki",
+          7
+        ],
+        [
+          "zhwiki",
+          6
+        ],
+        [
+          "enwiktionary",
+          4
+        ],
+        [
+          "jawiki",
+          3
+        ],
+        [
+          "incubatorwiki",
+          3
+        ],
+        [
+          "ruwiki",
+          3
+        ],
+        [
+          "bnwiki",
+          3
+        ],
+        [
+          "nlwiki",
+          2
+        ]
+      ],
+      "field_presence_pct": {
+        "meta": 100.0,
+        "rev_timestamp": 100.0,
+        "meta.stream": 100.0,
+        "rev_sha1": 100.0,
+        "page_is_redirect": 100.0,
+        "rev_minor_edit": 100.0,
+        "meta.domain": 100.0,
+        "rev_len": 100.0,
+        "meta.request_id": 100.0,
+        "prior_state": 100.0,
+        "meta.dt": 100.0,
+        "page_namespace": 100.0,
+        "meta.id": 100.0,
+        "page_title": 100.0,
+        "$schema": 100.0,
+        "meta.offset": 100.0,
+        "database": 100.0,
+        "meta.uri": 100.0,
+        "meta.partition": 100.0,
+        "rev_content_model": 100.0,
+        "page_id": 100.0,
+        "rev_content_format": 100.0,
+        "tags": 100.0,
+        "meta.topic": 100.0,
+        "prior_state.tags": 100.0,
+        "rev_id": 100.0,
+        "performer.user_is_bot": 97.8,
+        "performer.user_text": 97.8,
+        "performer.user_id": 97.8,
+        "performer": 97.8,
+        "performer.user_edit_count": 97.8,
+        "performer.user_groups": 97.8,
+        "performer.user_registration_dt": 96.8,
+        "comment": 94.2,
+        "parsedcomment": 94.2,
+        "rev_parent_id": 91.8
+      },
+      "distinct_tags_observed": [
+        [
+          "OAuth CID: 12543",
+          123
+        ],
+        [
+          "Cat-a-lot",
+          119
+        ],
+        [
+          "BotSDC",
+          99
+        ],
+        [
+          "wikieditor",
+          88
+        ],
+        [
+          "mobile edit",
+          45
+        ],
+        [
+          "mobile web edit",
+          39
+        ],
+        [
+          "OAuth CID: 1776",
+          37
+        ],
+        [
+          "wikidata-ui",
+          36
+        ],
+        [
+          "visualeditor",
+          30
+        ],
+        [
+          "HotCat",
+          17
+        ],
+        [
+          "AWB",
+          16
+        ],
+        [
+          "advanced mobile edit",
+          14
+        ],
+        [
+          "discussiontools",
+          11
+        ],
+        [
+          "discussiontools-added-comment",
+          10
+        ],
+        [
+          "discussiontools-source",
+          10
+        ],
+        [
+          "discussiontools-source-enhanced",
+          10
+        ],
+        [
+          "mobile app edit",
+          9
+        ],
+        [
+          "discussiontools-newtopic",
+          7
+        ],
+        [
+          "android app edit",
+          7
+        ],
+        [
+          "editcheck-newreference",
+          5
+        ]
+      ],
+      "revert_like_tag_events": 8,
+      "content_hash_field_events": 634,
+      "ingest_lag_ms": {
+        "p50": 1581.5857648849487,
+        "p90": 1913.7733936309814,
+        "p99": 2208.028216361999,
+        "min": 1343.491554260254,
+        "max": 2298.440933227539
+      }
+    },
+    "mediawiki.recentchange": {
+      "event_count": 1366,
+      "top_wikis": [
+        [
+          "commonswiki",
+          586
+        ],
+        [
+          "wikidatawiki",
+          269
+        ],
+        [
+          "enwiki",
+          170
+        ],
+        [
+          "frwiki",
+          61
+        ],
+        [
+          "cewiki",
+          54
+        ],
+        [
+          "trwiki",
+          28
+        ],
+        [
+          "dewiki",
+          19
+        ],
+        [
+          "nlwiki",
+          13
+        ],
+        [
+          "cswiki",
+          12
+        ],
+        [
+          "itwiki",
+          12
+        ],
+        [
+          "bgwiki",
+          12
+        ],
+        [
+          "eswiki",
+          11
+        ],
+        [
+          "arwiki",
+          11
+        ],
+        [
+          "zhwiki",
+          9
+        ],
+        [
+          "ruwiki",
+          8
+        ]
+      ],
+      "field_presence_pct": {
+        "comment": 100.0,
+        "meta": 100.0,
+        "user": 100.0,
+        "meta.stream": 100.0,
+        "server_url": 100.0,
+        "server_name": 100.0,
+        "bot": 100.0,
+        "meta.domain": 100.0,
+        "wiki": 100.0,
+        "meta.request_id": 100.0,
+        "meta.dt": 100.0,
+        "meta.id": 100.0,
+        "title": 100.0,
+        "server_script_path": 100.0,
+        "$schema": 100.0,
+        "meta.offset": 100.0,
+        "namespace": 100.0,
+        "meta.uri": 100.0,
+        "meta.partition": 100.0,
+        "title_url": 100.0,
+        "parsedcomment": 100.0,
+        "meta.topic": 100.0,
+        "type": 100.0,
+        "timestamp": 100.0,
+        "id": 99.3,
+        "notify_url": 96.7,
+        "revision.new": 56.7,
+        "length": 56.7,
+        "length.new": 56.7,
+        "revision": 56.7,
+        "minor": 56.7,
+        "revision.old": 52.9,
+        "length.old": 52.9,
+        "patrolled": 44.8,
+        "log_id": 3.3,
+        "log_params": 3.3,
+        "log_type": 3.3,
+        "log_action": 3.3,
+        "log_action_comment": 3.3,
+        "log_params.img_sha1": 1.5,
+        "log_params.img_timestamp": 1.5,
+        "log_params.log": 0.5,
+        "log_params.filter": 0.5,
+        "log_params.actions": 0.5,
+        "log_params.action": 0.5,
+        "log_params.userid": 0.4,
+        "log_params.noredir": 0.1,
+        "log_params.target": 0.1,
+        "log_params.sitewide": 0.1,
+        "log_params.blockId": 0.1,
+        "log_params.duration": 0.1,
+        "log_params.flags": 0.1,
+        "log_params.description": 0.1,
+        "log_params.cascade": 0.1,
+        "log_params.details": 0.1,
+        "log_params.curid": 0.1,
+        "log_params.previd": 0.1,
+        "log_params.auto": 0.1
+      },
+      "distinct_tags_observed": [],
+      "revert_like_tag_events": 0,
+      "content_hash_field_events": 0,
+      "ingest_lag_ms": {
+        "p50": 1529.6670198440552,
+        "p90": 1816.7266845703125,
+        "p99": 2007.2894096374498,
+        "min": 1346.4794158935547,
+        "max": 2137.235641479492
+      }
+    }
+  }
+}
